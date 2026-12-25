@@ -353,10 +353,9 @@ suite "LLM agent catalog":
   test "a closure package's entries travel in the artifact a consumer reads":
     # A consumer reads `published-interfaces/` and has no checkout, so the
     # manifest FILE beside a provider is out of its reach: the record must
-    # carry the parsed entries (envelope v34; Federated-Catalog-Imports.md
-    # § Home profiles, option 1). Compared with the committed file through
-    # the codec, so a dropped, truncated or stale block goes red. Falsifying
-    # mutation: stop inlining in the lift -> every case here is red.
+    # carry the parsed entries (envelope v34). Compared with the committed
+    # file through the codec, so a dropped, truncated or stale block goes red.
+    # Falsifying mutation: stop inlining in the lift -> every case here is red.
     let artifact = artifactFromRegisteredDsl(
       parentDir(getCurrentDir()) / "repro.nim")
     let roundTrip = decodeProjectInterfaceArtifact(

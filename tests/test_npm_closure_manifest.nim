@@ -73,13 +73,10 @@ suite "npm build closure (installClosure)":
     check installClosure(parseJson("{}")).len == 0
 
 suite "npm runtime closure of one package (closureOf)":
-  ## The `--root` form. Its contract (reprobuild-pm
-  ## spec/From-Source-Build-Recipes.md, "npm runtime closures") is the closure
-  ## `npm install --omit=dev` would install for the root, at the positions npm
-  ## would use. These cases are shaped on the `openclaw` lock that the first
-  ## version of this walk could not take (reprobuild-pm issue
-  ## 2026-11-17-npm-closure-manifest-tool-cannot-take-a-root-with-bundled-
-  ## dependencies-and-ignores-libc): a root with `bundleDependencies`, and a
+  ## The `--root` form. Its contract is the closure `npm install --omit=dev`
+  ## would install for the root, at the positions npm would use. These cases
+  ## are shaped on the `openclaw` lock that the first version of this walk
+  ## could not take: a root with `bundleDependencies`, and a
   ## dependency whose required version is nested under its dependent because
   ## a different one is hoisted.
 
@@ -148,7 +145,7 @@ suite "npm runtime closure of one package (closureOf)":
 
   test "a linux slice drops other platforms and (for now) keeps every libc variant":
     # Current behaviour, not yet a decided rule: whether libc should filter
-    # is an open owner decision in the reprobuild-pm issue named above.
+    # is still open (see ``admits`` in tools/npm_closure_manifest.nim).
     let paths = closureOf(agentLock(bundled = false), "agent", "linux-x64").mapIt(it.path)
     check "node_modules/@n/bin-linux-x64-gnu" in paths
     check "node_modules/@n/bin-linux-x64-musl" in paths

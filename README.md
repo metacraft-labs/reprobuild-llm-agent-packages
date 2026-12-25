@@ -3,12 +3,10 @@
 Reprobuild package interfaces for LLM coding agents, and the realizations
 that satisfy them.
 
-This is a federated catalog in the sense of
-[`Provisioning-Contributions.md`](https://github.com/metacraft-labs/reprobuild-specs/blob/latest/Provisioning-Contributions.md):
-it owns a set of package *interfaces*, and separately owns *realizations* of
-them. Other repositories may publish further realizations of the same
-interfaces without modifying anything here, provided they pin the interface
-fingerprint they were checked against.
+This is a federated catalog: it owns a set of package *interfaces*, and
+separately owns *realizations* of them. Other repositories may publish
+further realizations of the same interfaces without modifying anything here,
+provided they pin the interface fingerprint they were checked against.
 
 ## Layout
 

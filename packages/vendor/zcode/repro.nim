@@ -62,8 +62,7 @@
 ##   notarization are unverified, and realization re-checks them on a Mac.
 ##   ``executablePath`` is ``ZCode.app/Contents/MacOS/ZCode``. An application
 ##   package's home launcher is named after the package and runs
-##   ``executablePath`` (Store-And-Installation-Layout.md § macOS Application
-##   Bundles, "Command line"), so the command ``zcode`` exists on macOS without
+##   ``executablePath``, so the command ``zcode`` exists on macOS without
 ##   an ``executableAlias`` (a copy out of the bundle would break the app). Not
 ##   run here: no home apply was made on a Mac.
 ## * **Windows** is NOT realized: upstream ships only an NSIS installer

@@ -24,8 +24,9 @@
 ##   its npm dependencies under their own licences, which this recipe has not
 ##   audited.
 ##   This realization is the CONVENIENCE one: the primary realization of a
-##   source-available package is a from-source build, which does not exist
-##   yet (reprobuild-pm issue 2026-11-18-nine-agents-source-available-without-from-source-realization).
+##   source-available package is a from-source build (AGENTS.md asks for
+##   one), which does not exist yet for this or the other source-available
+##   agents.
 ##   Every slice sets ``nonRedistributable``: what is realized is a prebuilt
 ##   aggregate whose bundled third-party dependencies this recipe has not
 ##   audited, and AGENTS.md § Cache policy says a vendor-binary payload is

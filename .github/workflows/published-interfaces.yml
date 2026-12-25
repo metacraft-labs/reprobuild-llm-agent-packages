@@ -1,11 +1,10 @@
 name: Published interfaces
 
 # `published-interfaces/` is generated from the providers under `packages/` by
-# `repro catalog publish` (Federated-Catalog-Imports.md § Publishing) and
-# committed, because a consumer reads a catalog only from its committed
-# objects. This job fails when the committed directory is not what publishing
-# the providers now writes: a provider or a closure manifest changed without
-# its republished artifacts.
+# `repro catalog publish` and committed, because a consumer reads a catalog
+# only from its committed objects. This job fails when the committed directory
+# is not what publishing the providers now writes: a provider or a closure
+# manifest changed without its republished artifacts.
 #
 # UNVALIDATED: written against the pattern of reprobuild's own workflows
 # (downstream-tests.yml) and not yet run. The verb it calls is measured by

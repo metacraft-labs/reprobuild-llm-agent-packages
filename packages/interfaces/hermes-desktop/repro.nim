@@ -6,8 +6,7 @@
 ## ``CFBundleExecutable`` is ``Hermes Agent``, so the name is the package's,
 ## not the file's; a realization's package launcher supplies it (an
 ## ``app-bundle`` record's launcher is named after the package and runs
-## ``executablePath``, Store-And-Installation-Layout.md § macOS Application
-## Bundles, "Command line").
+## ``executablePath``).
 ##
 ## **Provenance class: source-available.** The application's source is
 ## ``apps/desktop`` in https://github.com/NousResearch/hermes-agent under the

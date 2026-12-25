@@ -116,9 +116,7 @@ proc admits(entry: JsonNode; platform: string): bool =
   ## (``-gnu`` and ``-musl``). A reprobuild slice has no libc dimension, so
   ## one linux manifest serves glibc and musl hosts; this relies on the
   ## package's loader choosing by libc at run time. Whether that is the rule
-  ## or libc should be filtered is an open owner decision (reprobuild-pm
-  ## issue 2026-11-17-npm-closure-manifest-tool-cannot-take-a-root-with-
-  ## bundled-dependencies-and-ignores-libc).
+  ## or libc should be filtered is not decided yet.
   if platform.len == 0:
     return true
   let parts = platform.split('-')
@@ -147,8 +145,7 @@ proc closureOf*(packages: JsonNode; root, platform: string):
   ## The RUNTIME closure of one package: what ``npm install --omit=dev``
   ## puts beside it, at the positions npm uses, walked the way npm resolves
   ## a ``require`` (the same walk as reprobuild-packages'
-  ## ``tools/npm_closure_manifest.nim``, which reprobuild-pm
-  ## spec/From-Source-Build-Recipes.md "npm runtime closures" specifies):
+  ## ``tools/npm_closure_manifest.nim``):
   ##
   ## * from the root, follow ``dependencies``, ``optionalDependencies`` and
   ##   the non-optional ``peerDependencies``; never ``devDependencies``;

@@ -1,10 +1,9 @@
 ## Reprobuild LLM agent packages — catalog root.
 ##
 ## This repository owns the coding-agent package INTERFACES and their
-## realizations. It is the federation unit described in
-## ``reprobuild-specs/Provisioning-Contributions.md`` §"Repository
-## Composition", and the first deliverable of
-## ``Reprobuild-LLM-Agent-Packages.milestones.org`` M0.
+## realizations. It is a unit of a federated catalog: other repositories may
+## add realizations of these interfaces without changing anything here, as
+## long as they pin the interface fingerprint they were checked against.
 ##
 ## The root recipe deliberately does NOT import the per-package modules.
 ## Each package under ``packages/`` is independently addressable, and an

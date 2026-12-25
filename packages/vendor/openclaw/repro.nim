@@ -67,15 +67,14 @@
 ##   there (same ``os``/``cpu`` rule as the tool's ``admits``; the root's own
 ##   entry removed). The reduced lock is a scratch file, which is why each
 ##   manifest's header names ``lock-<platform>.json`` and reads "Dependency
-##   closure for .". The ``--root`` walk now takes both (reprobuild-pm issue
-##   2026-11-17-npm-closure-manifest-tool-cannot-take-a-root-with-bundled-
-##   dependencies-and-ignores-libc), so the next regeneration is
+##   closure for .". The ``--root`` walk now takes both, so the next
+##   regeneration is
 ##   ``just closure-manifest <lock> openclaw <out> <npm-os>-<npm-cpu>
 ##   "<source>"`` on the unreduced lock.
 ## * The tool does not filter on ``libc``, so the linux slices carry both the
 ##   ``-gnu`` and ``-musl`` builds of each native add-on. The loader picks
 ##   the one that fits, so only size is affected here. Whether libc should
-##   be filtered is an open owner decision in that same issue.
+##   be filtered is not decided yet.
 ##
 ## Verified on linux x86_64 only (2026-11-17): the root tarball plus the
 ## linux-x64 manifest, each archive checked against its manifest sha256 and

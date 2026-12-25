@@ -92,3 +92,11 @@ store. Record how it was disabled.
 `[[uncovered]]` entry for an upstream you decided not to package yet, with
 the reason — coverage reporting has to distinguish "not packaged" from "not
 known about", and an absent row cannot express the difference.
+
+## Public text
+
+This repository is public. Never cite a private repository in it -- no
+planning-repository names, issue records, specification paths or milestone
+labels. State the reason in place, in words a reader of this repository can
+check. `tests/test_no_private_references.nim` (part of `just test`) refuses
+the shapes such citations take.
