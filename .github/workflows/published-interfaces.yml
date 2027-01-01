@@ -24,23 +24,16 @@ concurrency:
 jobs:
   current:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
     name: published-interfaces/ is current
     runs-on: [self-hosted, linux, x64]
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - name: Mint installation token for the sibling repositories
-        id: ci_token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ vars.CI_TOKEN_PROVIDER_APP_ID }}
-          private-key: ${{ secrets.CI_TOKEN_PROVIDER_PRIVATE_KEY }}
-          owner: metacraft-labs
-          permission-contents: read
       - uses: metacraft-labs/metacraft-github-actions/setup-dev-env@dev
         with:
           env-flavor: nix
-          gh-token: ${{ steps.ci_token.outputs.token }}
           substituters: ${{ vars.SUBSTITUTERS }}
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
       # The reprobuild that carries the publishing verb, and the siblings the
@@ -51,14 +44,14 @@ jobs:
           repo: metacraft-labs/reprobuild
           ref: agents
           path: ${{ github.workspace }}/../reprobuild
-          gh-token: ${{ steps.ci_token.outputs.token }}
+          gh-token: ${{ github.token }}
       - name: Clone nim-cli-spec
         uses: metacraft-labs/metacraft-github-actions/clone-repo@dev
         with:
           repo: metacraft-labs/nim-cli-spec
           ref: dev
           path: ${{ github.workspace }}/../nim-cli-spec
-          gh-token: ${{ steps.ci_token.outputs.token }}
+          gh-token: ${{ github.token }}
       - name: Build repro
         working-directory: ../reprobuild
         run: dev-exec just build
